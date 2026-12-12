@@ -29,9 +29,13 @@ jobs:
           echo 'f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7  _site/hand-assets/vision_wasm_internal.wasm' | sha256sum -c
           echo '3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4  _site/hand-assets/vision_wasm_nosimd_internal.wasm' | sha256sum -c
           echo 'fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1  _site/hand-assets/hand_landmarker.task' | sha256sum -c
+          gzip -9 -c _site/hand-assets/vision_wasm_internal.wasm > _site/hand-assets/vision_wasm_internal.wasm.gz
+          gzip -9 -c _site/hand-assets/vision_wasm_nosimd_internal.wasm > _site/hand-assets/vision_wasm_nosimd_internal.wasm.gz
+          gzip -9 -c _site/hand-assets/hand_landmarker.task > _site/hand-assets/hand_landmarker.task.gz
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+
